@@ -538,6 +538,11 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
     final keyboardIsVisible =
         keyboardVisibilityController.isVisible && _showEdit;
     final showActionButton = !_showBar || keyboardIsVisible || _showGestureHelp;
+    // The virtual wheel occupies the right edge, where the button would cover it.
+    final k2kAvoidWheel = !gFFI.ffiModel.touchMode &&
+        (_showGestureHelp ||
+            (keyboardIsVisible &&
+                gFFI.ffiModel.virtualMouseMode.showVirtualMouse));
 
     return WillPopScope(
       onWillPop: () async {
@@ -547,8 +552,11 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
       child: Scaffold(
           // workaround for https://github.com/rustdesk/rustdesk/issues/3131
           floatingActionButtonLocation: keyboardIsVisible
-              ? FABLocation(FloatingActionButtonLocation.endFloat, 0, -35)
-              : null,
+              ? FABLocation(FloatingActionButtonLocation.endFloat,
+                  k2kAvoidWheel ? -72 : 0, -35)
+              : k2kAvoidWheel
+                  ? FABLocation(FloatingActionButtonLocation.endFloat, -72, 0)
+                  : null,
           floatingActionButton: !showActionButton
               ? null
               : FloatingActionButton(
