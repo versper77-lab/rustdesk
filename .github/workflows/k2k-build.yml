@@ -709,7 +709,7 @@ jobs:
   k2k-release:
     name: Publish K2K release
     needs: [build-for-windows-flutter, build-rustdesk-android, build-rustdesk-ios]
-    if: ${{ always() && github.ref == 'refs/heads/k2k' && needs.build-for-windows-flutter.result == 'success' && needs.build-rustdesk-android.result == 'success' }}
+    if: ${{ always() && github.ref == 'refs/heads/k2k' && needs.build-for-windows-flutter.result == 'success' && needs.build-rustdesk-android.result == 'success' && needs.build-rustdesk-ios.result == 'success' }}
     runs-on: ubuntu-22.04
     permissions:
       contents: write
